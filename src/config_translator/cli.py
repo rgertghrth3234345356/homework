@@ -9,17 +9,17 @@ from .translator import translate
 
 
 def _arguments() -> argparse.Namespace:
-    """Разобрать обязательные пути входного и выходного файлов."""
+    """Разобрать пути файлов."""
     parser = argparse.ArgumentParser(
-        description="Транслятор учебного языка варианта №5 в JSON."
+        description="Транслятор варианта №5 в JSON."
     )
-    parser.add_argument("input", help="Путь к исходной конфигурации")
-    parser.add_argument("output", help="Путь для результирующего JSON")
+    parser.add_argument("input", help="Входная конфигурация")
+    parser.add_argument("output", help="Выходной файл JSON")
     return parser.parse_args()
 
 
 def main() -> int:
-    """Выполнить трансляцию и вернуть код завершения процесса."""
+    """Выполнить трансляцию и вернуть код завершения."""
     arguments = _arguments()
     try:
         source = Path(arguments.input).read_text(encoding="utf-8")

@@ -1,4 +1,4 @@
-"""Высокоуровневая функция трансляции в формат JSON."""
+"""Трансляция конфигурации в JSON."""
 
 import json
 
@@ -9,7 +9,7 @@ JSON_INDENT = 2
 
 
 def translate(source: str) -> str:
-    """Преобразовать исходную конфигурацию в форматированный JSON."""
+    """Преобразовать конфигурацию в JSON."""
     syntax_tree = parse_source(source)
     result = evaluate_tree(syntax_tree)
     return json.dumps(

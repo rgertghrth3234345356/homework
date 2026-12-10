@@ -1,4 +1,4 @@
-"""Вычисление констант и преобразование дерева в Python-значения."""
+"""Вычисление констант и обход дерева разбора."""
 
 import json
 import re
@@ -12,7 +12,7 @@ REFERENCE_PATTERN = re.compile(r"\^\[([a-zA-Z]+)\]")
 
 
 def evaluate_tree(tree: Tree) -> dict:
-    """Вычислить объявления по порядку и вернуть корневой словарь."""
+    """Вычислить объявления и вернуть словарь."""
     constants = {}
     root = None
     for node in tree.children:
@@ -26,28 +26,32 @@ def evaluate_tree(tree: Tree) -> dict:
 
 
 def _evaluate_declaration(node: Tree, constants: dict) -> None:
-    """Вычислить объявление и сохранить значение константы."""
+    """Вычислить объявление константы."""
     name = str(node.children[0])
     if name in constants:
-        raise EvaluationError(f"Константа '{name}' объявлена повторно.")
+        raise EvaluationError(
+            f"Константа '{name}' объявлена повторно."
+        )
     constants[name] = _evaluate_value(node.children[1], constants)
 
 
 def _evaluate_dictionary(node: Tree, constants: dict) -> dict:
-    """Преобразовать пары словаря, проверяя уникальность ключей."""
+    """Преобразовать пары словаря."""
     result = {}
     for pair in node.children:
         key = str(pair.children[0])
         if key in result:
-            raise EvaluationError(f"Ключ '{key}' указан повторно.")
+            raise EvaluationError(
+                f"Ключ '{key}' указан повторно."
+            )
         result[key] = _evaluate_value(pair.children[1], constants)
     return result
 
 
 def _evaluate_value(node, constants: dict):
-    """Преобразовать узел значения в соответствующий объект Python."""
+    """Преобразовать узел дерева в значение."""
     if not isinstance(node, Tree):
-        return _evaluate_token(str(node), constants)
+        raise EvaluationError("Неизвестный тип узла дерева разбора.")
     if node.data == "number":
         return _parse_number(str(node.children[0]))
     if node.data == "string":
@@ -58,32 +62,42 @@ def _evaluate_value(node, constants: dict):
         return _evaluate_dictionary(node, constants)
     if node.data == "reference":
         return _resolve_reference(str(node.children[0]), constants)
-    raise EvaluationError(f"Неизвестная конструкция: {node.data}.")
+    raise EvaluationError(
+        f"Неизвестная конструкция: {node.data}."
+    )
 
 
 def _resolve_reference(reference: str, constants: dict):
-    """Найти ранее объявленную константу по ссылке."""
+    """Найти объявленную константу."""
     match = REFERENCE_PATTERN.fullmatch(reference)
     if not match:
-        raise EvaluationError(f"Некорректная ссылка: {reference}.")
+        raise EvaluationError(
+            f"Некорректная ссылка: {reference}."
+        )
     name = match.group(1)
     if name not in constants:
-        raise EvaluationError(f"Константа '{name}' не объявлена.")
+        raise EvaluationError(
+            f"Константа '{name}' не объявлена."
+        )
     return constants[name]
 
 
 def _parse_number(value: str):
-    """Преобразовать числовой токен в число с плавающей точкой."""
+    """Преобразовать токен в число."""
     try:
         return float(value)
     except ValueError as error:
-        raise EvaluationError(f"Некорректное число: {value}.") from error
+        raise EvaluationError(
+            f"Некорректное число: {value}."
+        ) from error
 
 
 def _parse_string(value: str) -> str:
-    """Декодировать строковый токен с обработкой escape-последовательностей."""
+    """Декодировать строковый токен."""
     content = value[2:-1]
     try:
         return json.loads(f'"{content}"')
     except json.JSONDecodeError as error:
-        raise EvaluationError("Некорректная строка.") from error
+        raise EvaluationError(
+            "Некорректная строка."
+        ) from error

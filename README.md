@@ -104,7 +104,7 @@ python -m pip install -r requirements-dev.txt
 пакет непосредственно.
 
 ```bash
-python -m config_translator INPUT.cfg OUTPUT.json
+py -m config_translator INPUT.cfg OUTPUT.json
 ```
 
 Windows из корня проекта:

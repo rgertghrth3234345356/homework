@@ -1,4 +1,4 @@
-"""Синтаксический анализ входного конфигурационного языка."""
+"""Синтаксический анализ конфигурации."""
 
 from pathlib import Path
 
@@ -11,13 +11,13 @@ ERROR_CONTEXT_SPAN = 35
 
 
 def build_parser() -> Lark:
-    """Создать LALR-парсер на основе грамматики Lark."""
+    """Создать LALR-парсер по грамматике Lark."""
     grammar = GRAMMAR_PATH.read_text(encoding="utf-8")
     return Lark(grammar, parser="lalr", start="start")
 
 
 def parse_source(source: str):
-    """Разобрать исходный текст и вернуть синтаксическое дерево."""
+    """Разобрать исходный текст."""
     try:
         return build_parser().parse(source)
     except UnexpectedInput as error:
