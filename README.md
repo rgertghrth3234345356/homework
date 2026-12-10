@@ -193,14 +193,15 @@ make check
 
 ## 10. История изменений
 
-История Git должна отражать этапы разработки. Используйте Conventional
-Commits с областью изменения, например:
+В локальном Git-репозитории уже создана история из отдельных этапов разработки.
+Все сообщения соответствуют Conventional Commits:
 
-- `feat(parser): add Lark grammar for variant 5`
-- `feat(evaluator): resolve compile-time constants`
-- `feat(cli): write translated JSON to output file`
-- `test(translator): cover nested dictionaries and errors`
-- `docs(readme): describe grammar and usage`
+- `feat(parser): add Lark grammar and syntax diagnostics`
+- `feat(evaluator): resolve constants and nested dictionaries`
+- `feat(cli): write translated configuration to JSON files`
+- `test(translator): cover grammar evaluation and command line`
+- `docs(project): add usage guide and domain examples`
+- `style(project): align Python formatting and imports`
 
 Перед публикацией проверьте, что репозиторий публичный, содержит историю
 коммитов и не содержит виртуального окружения, кэшей, архивов или файлов
