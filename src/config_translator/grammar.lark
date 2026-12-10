@@ -1,0 +1,20 @@
+start: declaration* dictionary
+
+declaration: "const" NAME "=" value ";"
+
+dictionary: "{" "}"                         -> empty_dictionary
+          | "{" pair ("." pair)* "." "}" -> populated_dictionary
+pair: NAME "->" value
+
+?value: NUMBER        -> number
+      | STRING        -> string
+      | dictionary
+      | REFERENCE     -> reference
+
+NAME: /[a-zA-Z]+/
+NUMBER: /[+-]?\d+\.?\d*[eE][+-]?\d+/
+STRING: /@"([^"\\]|\\.)*"/
+REFERENCE: /\^\[[a-zA-Z]+\]/
+
+%import common.WS
+%ignore WS
