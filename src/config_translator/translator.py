@@ -12,4 +12,6 @@ def translate(source: str) -> str:
     """Преобразовать исходную конфигурацию в форматированный JSON."""
     syntax_tree = parse_source(source)
     result = evaluate_tree(syntax_tree)
-    return json.dumps(result, ensure_ascii=False, indent=JSON_INDENT, allow_nan=False)
+    return json.dumps(
+        result, ensure_ascii=False, indent=JSON_INDENT, allow_nan=False
+    )
